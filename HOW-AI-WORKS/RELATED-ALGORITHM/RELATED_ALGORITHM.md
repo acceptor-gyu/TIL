@@ -120,6 +120,7 @@
 - **사용되는 곳**: `mini-gpt/model.py`의 `generate` → `torch.multinomial(probs, num_samples=1)`
 - **연결 포인트**: **사실상 같은 문제다.** 가중치 `w = [1, 3]`이면 인덱스 0을 1/4, 인덱스 1을 3/4 확률로 뽑는다. `multinomial`도 softmax로 구한 확률 분포에서 토큰 번호 하나를 뽑는다.
 - **풀이 구조**: 누적합(1480, 303) → 0 ~ 합계 사이 난수 → 이진 탐색으로 구간 찾기
+- **풀이**: ✅ [`src/P528_RandomPickWithWeight.java`](src/P528_RandomPickWithWeight.java) · 누적합 = 구간 끝점, `prefix[i] >= r`인 가장 작은 i를 lower bound로 찾기, 생성 O(n) · 뽑기 O(log n)
 - **함께 볼 것**: temperature는 이 가중치들을 나누기 전에 조절하는 것이다. 온도가 낮으면 큰 가중치가 더 커져서 greedy(argmax)에 가까워지고, 높으면 가중치가 평평해져서 무작위에 가까워진다.
 
 ### [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · Medium
