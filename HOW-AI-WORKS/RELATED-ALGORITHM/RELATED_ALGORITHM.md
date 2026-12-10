@@ -183,6 +183,7 @@
   ```
 - **연결 포인트**: 배열을 **앞에서부터 한 번 훑으면서** 패턴이 맞으면 압축해서 넣고 포인터를 여러 칸 건너뛰는 구조가 같다. 443은 같은 문자의 연속을 `문자+개수`로, `merge`는 특정 쌍을 새 토큰 번호 하나로 압축한다.
 - **풀면서 볼 것**: 443은 제자리(in-place) 투 포인터로 풀어야 한다. `merge`는 새 리스트 `out`을 만들지만, 읽는 포인터 `i`와 쓰는 위치를 분리한다는 생각은 같다.
+- **풀이**: ✅ [`src/P443_StringCompression.java`](src/P443_StringCompression.java) · reader로 그룹 끝까지 세고 writer로 `문자 + 개수`를 앞에서부터 덮어쓰기, `count > 1`일 때만 개수를 자릿수별로 기록, 시간 O(n) · 공간 O(1)
 
 ### [139. Word Break](https://leetcode.com/problems/word-break/) · Medium
 - **사용되는 곳**: 우리 코드에는 없음. 실제 bge-m3(XLM-RoBERTa)의 **SentencePiece Unigram** 토크나이저
