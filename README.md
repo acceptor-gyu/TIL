@@ -219,6 +219,7 @@
 - [TF-IDF + LogisticRegression 파이프라인](./NLP/260425_01_TF-IDF_+_LogisticRegression_파이프라인.md) - 2026.04.25
 
 ## Network
+- [UTF-8은 바이트 열 중간에서도 문자 경계를 찾을 수 있다](./Network/261211_01_UTF-8은_바이트_열_중간에서도_문자_경계를_찾을_수_있다.md) - 2026.12.11
 - [TCP 길이 프리픽스 프로토콜](./Network/260320_01_TCP_길이_프리픽스_프로토콜.md) - 2026.03.20
 - [OSI 7 Layer](./Network/260302_02_OSI_7_Layer.md) - 2026.03.02
 - [handshake 종류와 설명](./Network/260212_03_handshake_종류와_설명.md) - 2026.02.12
