@@ -162,6 +162,7 @@
   - 영어 한 글자 = 1바이트(`0xxxxxxx`), 한글 한 글자 = 3바이트(`1110xxxx 10xxxxxx 10xxxxxx`)
   - 그래서 학습 데이터가 영어뿐이면 한글 7글자 + 공백이 22바이트 → 22토큰으로 전혀 압축되지 않았다.
   - 토큰을 중간에서 자르면 바이트가 깨진 UTF-8이 될 수 있어서 `decode`에 `errors="replace"`가 필요하다.
+- **풀이**: ✅ [`src/P393_UTF8Validation.java`](src/P393_UTF8Validation.java) · 남은 이어지는 바이트 수 `remain` 하나로 한 번 훑기, 시프트(`>> 7/5/4/3`)로 첫 바이트 패턴 판별, `>> 6`으로 `10xxxxxx` 확인, 끝에서 `remain == 0`으로 잘린 문자 검출, 시간 O(n) · 공간 O(1)
 
 ### [347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · Medium
 - **사용되는 곳**: `ch30. code/bpe.py`의 `get_stats` + `train_bpe`의 `max(stats, key=stats.get)`
