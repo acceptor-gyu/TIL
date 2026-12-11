@@ -94,6 +94,7 @@
 - **사용되는 곳**: `mini-gpt/model.py`의 `CausalSelfAttention` (인과 마스크)
 - **연결 포인트**: `result[i] = nums[0] + ... + nums[i]`처럼 **i번째 결과는 0~i번째 값만 사용한다.** 인과 마스크를 씌운 어텐션도 i번째 토큰이 0~i번째 토큰만 보고 섞는다.
   - 차이는 단순 합이 아니라 softmax로 구한 **가중치 평균**이라는 점뿐이다. 모든 가중치가 같다면 누적 평균이 된다.
+- **풀이**: ✅ [`src/P1480_RunningSum.java`](src/P1480_RunningSum.java) · `answer[i] = answer[i - 1] + nums[i]`로 바로 앞 결과 재사용, 시간 O(n) · 공간 O(n) (제자리 풀이는 추가 공간 O(1)), `tril(ones) @ x`와 같은 결과인지 확인
 
 ### [303. Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) · Easy
 - **사용되는 곳**: 인과 마스크의 의미, `528. Random Pick with Weight`의 준비 단계
